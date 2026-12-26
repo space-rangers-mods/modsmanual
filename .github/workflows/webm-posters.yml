@@ -1,0 +1,193 @@
+name: Автофикс WebM-постеров и переключателя анимаций
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  setup-posters:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачиваем файлы репозитория
+        uses: actions/checkout@v4
+
+      - name: Устанавливаем ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Генерируем JPG-постеры из 1-го кадра WebM и добавляем переключатель анимаций
+        run: |
+          python3 - << 'EOF'
+          import glob, os, re, subprocess
+
+          # 1. Создаём JPG из первого кадра для каждого .webm файла
+          webm_files = glob.glob("content/**/*.webm", recursive=True)
+          posters_created = 0
+
+          for webm_path in sorted(webm_files):
+              jpg_path = os.path.splitext(webm_path)[0] + "_poster.jpg"
+              if not os.path.exists(jpg_path):
+                  cmd = [
+                      "ffmpeg", "-y", "-v", "error",
+                      "-i", webm_path,
+                      "-vframes", "1", "-q:v", "4",
+                      jpg_path
+                  ]
+                  if subprocess.run(cmd).returncode == 0 and os.path.exists(jpg_path):
+                      posters_created += 1
+
+          print(f"Создано новых JPG-постеров: {posters_created}")
+
+          # 2. Умный скрипт ленивой загрузки с учётом настройки localStorage
+          smart_video_script = """
+          <script>
+          document.addEventListener("DOMContentLoaded", function() {
+            var animDisabled = localStorage.getItem("sr2_disable_webm") === "1";
+            var videos = document.querySelectorAll("video[data-lazy-autoplay]");
+            if (animDisabled) {
+              videos.forEach(function(v) {
+                v.preload = "none";
+                v.pause();
+              });
+              return;
+            }
+            if ("IntersectionObserver" in window) {
+              var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                  var v = entry.target;
+                  if (entry.isIntersecting) {
+                    if (v.preload === "none") v.preload = "metadata";
+                    v.play().catch(function(){});
+                  } else {
+                    v.pause();
+                  }
+                });
+              }, { rootMargin: "200px 0px" });
+              videos.forEach(function(v) { observer.observe(v); });
+            } else {
+              videos.forEach(function(v) { v.play().catch(function(){}); });
+            }
+          });
+          </script>
+          </body>"""
+
+          # 3. Прописываем poster="..._poster.jpg" во все теги <video> и обновляем скрипт
+          html_files = sorted(glob.glob("content/*.htm") + glob.glob("content/*.html"))
+          updated_pages = 0
+
+          def add_poster_to_video(match):
+              block = match.group(0)
+              open_tag_m = re.match(r"<video\b[^>]*>", block, re.I)
+              if not open_tag_m:
+                  return block
+              open_tag = open_tag_m.group(0)
+
+              src_m = re.search(r'\bsrc\s*=\s*["\']([^"\']+\.webm)["\']', block, re.I)
+              if not src_m:
+                  return block
+
+              webm_rel = src_m.group(1)
+              poster_rel = os.path.splitext(webm_rel)[0] + "_poster.jpg"
+              poster_disk = os.path.normpath(os.path.join("content", poster_rel))
+
+              if not os.path.exists(poster_disk):
+                  return block
+
+              # Удаляем старый poster если был и добавляем актуальный
+              clean_open = re.sub(r'\s*poster\s*=\s*["\'][^"\']*["\']', "", open_tag, flags=re.I)
+              new_open = clean_open[:-1] + f' poster="{poster_rel}">'
+              return new_open + block[len(open_tag):]
+
+          for path in html_files:
+              if path.endswith("menu.htm"):
+                  continue
+              with open(path, "r", encoding="utf-8", errors="surrogateescape") as f:
+                  content = f.read()
+
+              new_content = re.sub(r"<video\b[^>]*>.*?</video>", add_poster_to_video, content, flags=re.I | re.S)
+
+              # Заменяем старый скрипт lazy-autoplay на обновлённый с проверкой localStorage
+              if "data-lazy-autoplay" in new_content:
+                  new_content = re.sub(
+                      r"<script>\s*document\.addEventListener\(\"DOMContentLoaded\".*?data-lazy-autoplay.*?</script>\s*</body>",
+                      smart_video_script.strip(),
+                      new_content,
+                      count=1,
+                      flags=re.S
+                  )
+
+              if new_content != content:
+                  with open(path, "w", encoding="utf-8", errors="surrogateescape") as f:
+                      f.write(new_content)
+                  updated_pages += 1
+
+          # 4. Добавляем переключатель на главную страницу content/beginning.htm
+          beg_path = "content/beginning.htm"
+          if os.path.exists(beg_path):
+              with open(beg_path, "r", encoding="utf-8", errors="surrogateescape") as f:
+                  beg = f.read()
+
+              toggle_widget = """
+          <div id="anim-toggle-box" style="margin: 12px auto 4px; padding: 6px 14px; display: inline-block; border: 1px solid #1A889D; background: rgba(10, 25, 35, 0.85); border-radius: 4px; font-size: 13px; color: #FFE4C4;">
+            <label style="cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="webmAnimToggle" style="accent-color: #1A889D; width: 15px; height: 15px; cursor: pointer;">
+              <span>Анимации WebM: <strong id="webmAnimStatus" style="color: #4CE0B3;">Включены</strong> <span style="color: #9BB7C4;">(выключите для показа только статичных кадров и экономии трафика)</span></span>
+            </label>
+          </div>
+          <script>
+          (function() {
+            var cb = document.getElementById("webmAnimToggle");
+            var st = document.getElementById("webmAnimStatus");
+            if (!cb || !st) return;
+            var isOff = localStorage.getItem("sr2_disable_webm") === "1";
+            cb.checked = !isOff;
+            function updateLabel() {
+              if (cb.checked) {
+                st.textContent = "Включены";
+                st.style.color = "#4CE0B3";
+              } else {
+                st.textContent = "Выключены (только JPG)";
+                st.style.color = "#FFBC3D";
+              }
+            }
+            updateLabel();
+            cb.addEventListener("change", function() {
+              if (cb.checked) {
+                localStorage.removeItem("sr2_disable_webm");
+              } else {
+                localStorage.setItem("sr2_disable_webm", "1");
+              }
+              updateLabel();
+            });
+          })();
+          </script>
+          """
+
+              if "anim-toggle-box" not in beg and "полноэкранный режим." in beg:
+                  beg = beg.replace("полноэкранный режим.", "полноэкранный режим.<br>" + toggle_widget, 1)
+                  with open(beg_path, "w", encoding="utf-8", errors="surrogateescape") as f:
+                      f.write(beg)
+                  print("Переключатель добавлен на главную страницу beginning.htm")
+
+          print(f"Обновлено страниц с видео: {updated_pages}")
+          EOF
+
+      - name: Создаём Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git checkout -b feat/webm-posters-and-toggle
+          git add .
+          if git diff --staged --quiet; then
+            echo "Изменений нет"
+            exit 0
+          fi
+          git commit -m "feat: добавлены JPG-постеры для WebM и переключатель анимаций на главной"
+          git push -u origin feat/webm-posters-and-toggle --force
+          gh pr create --title "Оптимизация: JPG-постеры для WebM и переключатель экономии трафика" --body "1. Сгенерированы статичные JPG-обложки первого кадра для всех WebM-анимаций (атрибут poster).\n2. На главную страницу добавлен переключатель включения/отключения загрузки анимаций с сохранением в localStorage." --head feat/webm-posters-and-toggle || true
