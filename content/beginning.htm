@@ -44,41 +44,7 @@ bgcolor="#000000" leftmargin="0" topmargin="0" rightmargin="0" bottommargin="0" 
 <table width="80%" border="0" cellspacing="0" cellpadding="0" background="img/dot.gif" height="9">
 <tr><td><img src="img/spacer.gif" width="1" height="9"></td></tr></table><br>
 Добро пожаловать в подробный мануал по всем модам к "Космические рейнджеры HD: Революция"!<br><br>
-Для просмотра рекомендуются: Chrome, Edge, Opera. Клик левой кнопкой мыши по <input style="vertical-align: middle; margin-top:0px;" type="checkbox" id="checkbox_begin" class="checkbox"> - добавить мод в <a href="saved_mods.htm" onClick=parent.delay() hidefocus="true">"Избранное"</a>. <span class="beige">F11</span> - полноэкранный режим.<br>
-<div id="anim-toggle-box" style="margin: 12px auto 4px; padding: 6px 14px; display: inline-block; border: 1px solid #1A889D; background: rgba(10, 25, 35, 0.85); border-radius: 4px; font-size: 13px; color: #FFE4C4;">
-  <label style="cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 8px;">
-    <input type="checkbox" id="webmAnimToggle" style="accent-color: #1A889D; width: 15px; height: 15px; cursor: pointer;">
-    <span>Анимации WebM: <strong id="webmAnimStatus" style="color: #4CE0B3;">Включены</strong> <span style="color: #9BB7C4;">(выключите для показа только статичных кадров и экономии трафика)</span></span>
-  </label>
-</div>
-<script>
-(function() {
-  var cb = document.getElementById("webmAnimToggle");
-  var st = document.getElementById("webmAnimStatus");
-  if (!cb || !st) return;
-  var isOff = localStorage.getItem("sr2_disable_webm") === "1";
-  cb.checked = !isOff;
-  function updateLabel() {
-    if (cb.checked) {
-      st.textContent = "Включены";
-      st.style.color = "#4CE0B3";
-    } else {
-      st.textContent = "Выключены (только JPG)";
-      st.style.color = "#FFBC3D";
-    }
-  }
-  updateLabel();
-  cb.addEventListener("change", function() {
-    if (cb.checked) {
-      localStorage.removeItem("sr2_disable_webm");
-    } else {
-      localStorage.setItem("sr2_disable_webm", "1");
-    }
-    updateLabel();
-  });
-})();
-</script>
-<br><br><br>
+Для просмотра рекомендуются: Chrome, Edge, Opera. Клик левой кнопкой мыши по <input style="vertical-align: middle; margin-top:0px;" type="checkbox" id="checkbox_begin" class="checkbox"> - добавить мод в <a href="saved_mods.htm" onClick=parent.delay() hidefocus="true">"Избранное"</a>. <span class="beige">F11</span> - полноэкранный режим.<br><br><br>
 <table width="80%" border="0" cellspacing="0" cellpadding="0">
 <tr><td style="text-align:left"><h3>Справка:</h3></td>
 <td colspan="2" style="text-align:left"><h3>Сборки модов:</h3></td></tr>
