@@ -118,7 +118,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Ремонтный завод</span>
 <table style="margin-top:5px; margin-bottom:26px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; max-width: 173px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; max-width: 173px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_repair_factory_poster.jpg">
 <source src="webm/universe_pbengine_repair_factory.webm" type="video/webm"/>
 </video></td>
 <td width=51px></td>
@@ -128,7 +128,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Новая анимация бомбы</span>
 <table style="margin-top:5px; margin-bottom:16px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; max-width: 200px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; max-width: 200px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_bomb_poster.jpg">
 <source src="webm/universe_pbengine_bomb.webm" type="video/webm"/>
 </video></td>
 <td width=24px></td>
@@ -146,7 +146,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Миномет</span>
 <table style="margin-top:5px; margin-bottom:16px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; max-width: 200px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; max-width: 200px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_mortar_poster.jpg">
 <source src="webm/universe_pbengine_mortar.webm" type="video/webm"/>
 </video></td>
 <td width=24px></td>
@@ -181,7 +181,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Стрейфы</span>
 <table style="margin-top:5px; margin-bottom:16px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_strafe_poster.jpg">
 <source src="webm/universe_pbengine_strafe.webm" type="video/webm"/>
 </video></td>
 <td width=24px></td>
@@ -193,7 +193,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Замедление/ускорение времени</span>
 <table style="margin-top:5px; margin-bottom:16px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_game_speed_poster.jpg">
 <source src="webm/universe_pbengine_game_speed.webm" type="video/webm"/>
 </video></td>
 <td width=24px></td>
@@ -205,7 +205,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Новая анимация шасси</span>
 <table style="margin-top:5px; margin-bottom:16px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_chassis_poster.jpg">
 <source src="webm/universe_pbengine_chassis.webm" type="video/webm"/>
 </video></td>
 <td width=24px></td>
@@ -215,7 +215,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Быстрое переключение заднего вида</span>
 <table style="margin-top:5px; margin-bottom:16px;" cellspacing=0 cellpadding=0>
 <tr>
-<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay>
+<td><video loop muted playsinline style="width: 100%; min-width: 458px;" preload="none" data-lazy-autoplay poster="webm/universe_pbengine_backview_poster.jpg">
 <source src="webm/universe_pbengine_backview.webm" type="video/webm"/>
 </video></td>
 <td width=24px></td>
@@ -660,7 +660,7 @@ $(document).on('click','.spoiler-trigger',function(e){e.preventDefault();$(this)
 <br>
 Меняет настройки камеры, позволяя использовать вид "от первого лица". Вид "от первого лица" будет доступен при максимальном приближении камеры в режиме ручного управления юнитом.<br><br>
 <div align="center"> 
-<video loop muted playsinline style="width: 100%; max-width: 864px;" preload="none" data-lazy-autoplay>
+<video loop muted playsinline style="width: 100%; max-width: 864px;" preload="none" data-lazy-autoplay poster="webm/universe_pbfirstperson_poster.jpg">
 <source src="webm/universe_pbfirstperson.webm" type="video/webm"/>
 </video>
 </div>
@@ -2739,7 +2739,15 @@ $(document).on('click','.spoiler-trigger',function(e){e.preventDefault();$(this)
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+  var animDisabled = localStorage.getItem("sr2_disable_webm") === "1";
   var videos = document.querySelectorAll("video[data-lazy-autoplay]");
+  if (animDisabled) {
+    videos.forEach(function(v) {
+      v.preload = "none";
+      v.pause();
+    });
+    return;
+  }
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {

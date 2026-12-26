@@ -110,7 +110,7 @@ document [imgName].src = imgOff; } }
 LeoDomikShipsUpdate30 обеспечивает максимальную плавность. Однако, при подлагивании или долгих загрузках, оптимальнее использовать менее требовательный к ресурсам LeoDomikShipsUpdate15.<br>
 <br>
 <div align="center"> 
-<video loop muted playsinline style="width: 100%; max-width: 918px;" preload="none" data-lazy-autoplay>
+<video loop muted playsinline style="width: 100%; max-width: 918px;" preload="none" data-lazy-autoplay poster="webm/steam_leodomikshipsupdate_poster.jpg">
 <source src="webm/steam_leodomikshipsupdate.webm" type="video/webm" />
 </video>
 </div>
@@ -142,7 +142,7 @@ LeoDomikShipsUpdate30 обеспечивает максимальную плав
 Все 15 оригинальных загрузочных фонов были тщательно дорисованы до широкоэкранного формата 16:9 (16:10 тоже поддерживается).<br>
 Также полностью восстановлена оригинальная полоса прогресса загрузки и анимация раздвижных створок.<br><br>
 <div align="center"> 
-<video loop muted playsinline style="width: 100%; max-width: 864px;" preload="none" data-lazy-autoplay>
+<video loop muted playsinline style="width: 100%; max-width: 864px;" preload="none" data-lazy-autoplay poster="webm/steam_sr2dloadingscreen_poster.jpg">
 <source src="webm/steam_sr2dloadingscreen.webm" type="video/webm"/>
 </video>
 </div>
@@ -184,7 +184,15 @@ LeoDomikShipsUpdate30 обеспечивает максимальную плав
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+  var animDisabled = localStorage.getItem("sr2_disable_webm") === "1";
   var videos = document.querySelectorAll("video[data-lazy-autoplay]");
+  if (animDisabled) {
+    videos.forEach(function(v) {
+      v.preload = "none";
+      v.pause();
+    });
+    return;
+  }
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {

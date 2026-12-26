@@ -693,7 +693,7 @@ document [imgName].src = imgOff; } }
 <br>
 Заменяет фоны <a href=universe_shusrangers.htm#shumercs hidefocus="true">Центра наемников</a>, <a href=universe_expansion.htm#expblackmarket hidefocus="true">Черного рынка</a>, а также <a href=universe_expansion.htm#exptc hidefocus="true">Технологического центра</a>, обновляет анимацию последнего:<br>
 <div align="left"> 
-<video loop muted playsinline preload="none" data-lazy-autoplay width="180" height="180">
+<video loop muted playsinline preload="none" data-lazy-autoplay width="180" height="180" poster="webm/polariamods_tc_poster.jpg">
 <source src="webm/polariamods_tc.webm" type="video/webm"/>
 </video>
 </div>
@@ -821,7 +821,15 @@ document [imgName].src = imgOff; } }
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+  var animDisabled = localStorage.getItem("sr2_disable_webm") === "1";
   var videos = document.querySelectorAll("video[data-lazy-autoplay]");
+  if (animDisabled) {
+    videos.forEach(function(v) {
+      v.preload = "none";
+      v.pause();
+    });
+    return;
+  }
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
