@@ -642,7 +642,7 @@ document [imgName].src = imgOff; } }
 Игрок может вступить в Галактический Совет Коалиции, расширяя свои полномочия.<br>
 Наберите 1000000 cr. и звание "Истребитель", чтобы начать уникальную цепочку квестов в Центре рейнджеров.<br><br>
 <div align="left" style="margin-top:10px; margin-bottom:-1px;">
-<video loop muted playsinline preload="none" data-lazy-autoplay width="210" height="210">
+<video loop muted playsinline preload="none" data-lazy-autoplay width="210" height="210" poster="webm/keller_poster.jpg">
 <source src="webm/keller.webm" type="video/webm"/>
 </video></div>
 Дополнительно, добавлена возможность <span class="beige">сотрудничества Келлера с Коалицией</span>. Эта сюжетная ветка развивается параллельно со вступлением игрока в Галактический Совет, но она может и напрямую поспособствовать продвижению рейнджера по карьерной лестнице.<br><br>
@@ -721,7 +721,7 @@ document [imgName].src = imgOff; } }
 <span class="title-blue">Беглец I-III</span><br><br>
 <table style="margin-bottom:4px">
 <tr>
-<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96">
+<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96" poster="webm/drklesmod_fugitive_poster.jpg">
 <source src="webm/drklesmod_fugitive.webm" type="video/webm"/>
 </video>
 </td>
@@ -1191,7 +1191,7 @@ document [imgName].src = imgOff; } }
 В 3 случайных системах (кроме "домашних" систем игровых рас), планеты будут на орбите черных дыр, вместо звёзд.<br>
 Игромеханически это обычная звезда. Эффект от замены графики лишь декоративный.<br><br>
 <div align="center"> 
-<video loop muted playsinline style="width: 100%; max-width: 768px;" preload="none" data-lazy-autoplay>
+<video loop muted playsinline style="width: 100%; max-width: 768px;" preload="none" data-lazy-autoplay poster="webm/miscellaneous_mangargantua_poster.jpg">
 <source src="webm/miscellaneous_mangargantua.webm" type="video/webm"/>
 </video>
 </div>
@@ -2201,7 +2201,7 @@ Cборка всех известных автору музыкальных мо
 <span class="title-blue">Нубиан J-327</span><br><br>
 <table style="margin-top:0px; margin-bottom:12px">
 <tr>
-<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96">
+<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96" poster="webm/othermods_union_nubian_poster.jpg">
 <source src="webm/othermods_union_nubian.webm" type="video/webm"/>
 </video>
 </td>
@@ -2267,7 +2267,7 @@ Cборка всех известных автору музыкальных мо
 <span class="title-blue">Тысячелетний Сокол</span><br><br>
 <table style="margin-top:0px; margin-bottom:12px">
 <tr>
-<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96">
+<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96" poster="webm/othermods_union_falcon_poster.jpg">
 <source src="webm/othermods_union_falcon.webm" type="video/webm"/>
 </video>
 </td>
@@ -2338,7 +2338,7 @@ Cборка всех известных автору музыкальных мо
 <span class="title-blue">Нормандия SR-2</span><br><br>
 <table style="margin-top:0px; margin-bottom:12px">
 <tr>
-<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96">
+<td><video loop muted playsinline preload="none" data-lazy-autoplay width="96" height="96" poster="webm/othermods_union_normandy_poster.jpg">
 <source src="webm/othermods_union_normandy.webm" type="video/webm"/>
 </video>
 </td>
@@ -2496,7 +2496,15 @@ Cборка всех известных автору музыкальных мо
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+  var animDisabled = localStorage.getItem("sr2_disable_webm") === "1";
   var videos = document.querySelectorAll("video[data-lazy-autoplay]");
+  if (animDisabled) {
+    videos.forEach(function(v) {
+      v.preload = "none";
+      v.pause();
+    });
+    return;
+  }
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
