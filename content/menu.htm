@@ -8,6 +8,132 @@ a:hover { color: #C9FF73; text-decoration: none }
 .toc { z-index: 1; visibility: hidden; position: absolute; }
 .TOCITEM { font-size: 11px; z-index: 1; cursor: hand; color: #818181; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; }
 
+/* Деликатный, не отвлекающий переключатель в тон родного меню КР2 */
+#menu-anim-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: linear-gradient(180deg, #0b1116 0%, #050709 100%);
+  border-bottom: 1px solid #16242e;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 8px;
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #8c9ba5;
+  user-select: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#menu-anim-bar:hover {
+  color: #d4dfe6;
+  border-bottom-color: #243b4a;
+}
+
+#menu-anim-bar label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+}
+
+.anim-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Спокойный микро-индикатор без яркого свечения */
+.anim-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3d8b99;
+  transition: background 0.25s ease;
+}
+
+#menu-anim-bar:hover .anim-led {
+  background: #58b4c4;
+}
+
+#menu-anim-bar.is-off .anim-led {
+  background: #52595e;
+}
+
+.anim-title {
+  letter-spacing: 0.1px;
+}
+
+.anim-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#menu-anim-status {
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  color: #5c7685;
+  transition: color 0.2s ease;
+}
+
+#menu-anim-bar:hover #menu-anim-status {
+  color: #88aab8;
+}
+
+#menu-anim-bar.is-off #menu-anim-status {
+  color: #4a5054;
+}
+
+/* Миниатюрный сдержанный слайдер */
+.sr-switch {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  background: #080c10;
+  border: 1px solid #1e323d;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.sr-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4e9aa8;
+  transition: left 0.2s ease, background 0.25s ease;
+}
+
+#menu-anim-bar:hover .sr-switch::after {
+  background: #72c6d6;
+}
+
+#menu-anim-bar.is-off .sr-switch {
+  border-color: #1c2024;
+  background: #06080a;
+}
+
+#menu-anim-bar.is-off .sr-switch::after {
+  left: 3px;
+  background: #464c52;
+}
+
+#menuWebmToggle {
+  display: none;
+}
+
+
+
 body  {
 scrollbar-face-color:#000000;
 scrollbar-arrow-color:#1A889D;
@@ -54,11 +180,11 @@ body::-webkit-scrollbar-corner {
     height: 15px;
     width: 15px;
     background-position: 3px 2px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='0,50 50,100 50,0'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='0,50 50,100 50,0'/></svg>");
 }
 
 ::-webkit-scrollbar-button:single-button:horizontal:decrement:active {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='0,50 50,100 50,0'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='0,50 50,100 50,0'/></svg>");
 }
 
 /* Right */
@@ -66,11 +192,11 @@ body::-webkit-scrollbar-corner {
     height: 15px;
     width: 15px;
     background-position: 5px 2px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='0,0 0,100 50,50'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='0,0 0,100 50,50'/></svg>");
 }
 
 ::-webkit-scrollbar-button:single-button:horizontal:increment:active {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='0,0 0,100 50,50'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='0,0 0,100 50,50'/></svg>");
 }
 
 /* Up */
@@ -78,11 +204,11 @@ body::-webkit-scrollbar-corner {
     height: 15px;
     width: 15px;
     background-position: center 4px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='50,00 0,50 100,50'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='50,00 0,50 100,50'/></svg>");
 }
 
 ::-webkit-scrollbar-button:single-button:vertical:decrement:active {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='50,00 0,50 100,50'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='50,00 0,50 100,50'/></svg>");
 }
 
 /* Down */
@@ -90,11 +216,11 @@ body::-webkit-scrollbar-corner {
     height: 15px;
     width: 15px;
     background-position: center 5px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='0,0 100,0 50,50'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(84, 84, 85)'><polygon points='0,0 100,0 50,50'/></svg>");
 }
 
 ::-webkit-scrollbar-button:single-button:vertical:increment:active {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='0,0 100,0 50,50'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='110' height='110' fill='rgb(98, 98, 99)'><polygon points='0,0 100,0 50,50'/></svg>");
 }
 
 -->
@@ -102,6 +228,7 @@ body::-webkit-scrollbar-corner {
 <SCRIPT language=JavaScript src="js/menu.js"></SCRIPT>
 <SCRIPT language=JavaScript>
 var t	= [
+
 	new Array(0," "),
 	new Array(1,"<font color='#FFBC3D'><b>Начало</b></font>","beginning.htm"),	/* Начальная */
 	new Array(1,"<font color='FFBC3D'><b>Установка</b></font>","install.htm"), /* Установка */
@@ -515,7 +642,7 @@ var t	= [
 	new Array(1,"<font color='FFBC3D'><b>Список изменений</b></font>","changelog.htm"), /* Список изменений */
 	new Array(1,"<font color='FFBC3D'><b>Поддержать моддинг</b></font>","support.htm"), /* Поддержка моддинга */
 ];
-var T = new toc(5,-23, t,'cont',-1);
+var T = new toc(5, 8, t, 'cont', -1);
 T.build();
 onload = init;
 function init(){
@@ -526,9 +653,69 @@ function init(){
 </SCRIPT>
 </HEAD>
 <BODY bgColor="#000000" leftMargin=0 topMargin=0 marginwidth="0" marginheight="0" oncontextmenu="return false">
+<div id="menu-anim-bar" title="Переключатель загрузки WebM-анимаций. Выключите для показа только статичных кадров и экономии трафика.">
+  <label for="menuWebmToggle">
+    <span class="anim-info">
+      <span class="anim-led"></span>
+      <span class="anim-title">Анимации WebM</span>
+    </span>
+    <span class="anim-controls">
+      <span id="menu-anim-status">ВКЛ</span>
+      <span class="sr-switch"></span>
+    </span>
+    <input type="checkbox" id="menuWebmToggle" checked>
+  </label>
+</div>
 <SCRIPT language=JavaScript>
 document.write(T.div);
 document.write(T.scripts);
+
+(function() {
+  var bar = document.getElementById("menu-anim-bar");
+  var cb = document.getElementById("menuWebmToggle");
+  var st = document.getElementById("menu-anim-status");
+  if (!bar || !cb || !st) return;
+
+  var isOff = localStorage.getItem("sr2_disable_webm") === "1";
+  cb.checked = !isOff;
+
+  function applyState(enabled) {
+    if (enabled) {
+      bar.classList.remove("is-off");
+      st.textContent = "ВКЛ";
+    } else {
+      bar.classList.add("is-off");
+      st.textContent = "ВЫКЛ";
+    }
+
+    // Мгновенно применяем к уже открытой правой странице
+    try {
+      var contDoc = parent.frames["cont"].document;
+      var videos = contDoc.querySelectorAll("video");
+      for (var i = 0; i < videos.length; i++) {
+        var v = videos[i];
+        if (!enabled) {
+          v.pause();
+          v.preload = "none";
+          v.load(); // Сбрасывает кадр обратно на статичный JPG-постер
+        } else {
+          v.preload = "metadata";
+          v.play().catch(function(){});
+        }
+      }
+    } catch (e) {}
+  }
+
+  applyState(cb.checked);
+
+  cb.addEventListener("change", function() {
+    if (cb.checked) {
+      localStorage.removeItem("sr2_disable_webm");
+    } else {
+      localStorage.setItem("sr2_disable_webm", "1");
+    }
+    applyState(cb.checked);
+  });
+})();
 </SCRIPT>
 </BODY></HTML>
-
