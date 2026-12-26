@@ -20,6 +20,32 @@ body  {
 
 /* _________________________________________________________________________________________________________________________ */
 
+html {
+  overflow-y: scroll;
+}
+
+/* Выравниваем правый отступ в ячейке-распорке (где &nbsp; вместо spacer.gif) */
+td.topnav:last-child {
+  min-width: 25px;
+  width: 25px;
+}
+
+/* Компенсируем 20px высоты для страниц, где topnav изначально стояла в потоке до контента */
+body:has(> table:first-of-type td.topnav) {
+  padding-top: 20px;
+}
+
+/* Выравниваем верхнюю таблицу с кнопками Назад/Вперед одинаково на всех страницах */
+body > table:first-of-type:has(td.topnav),
+body > div#Layer1:first-of-type > table:first-of-type:has(td.topnav) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  margin: 0 !important;
+  z-index: 100;
+}
+
 /* === РќР°СЃС‚СЂР°РёРІР°РµРј СЃРєСЂРѕР»Р»РµСЂ === */
 
 body::-webkit-scrollbar {
